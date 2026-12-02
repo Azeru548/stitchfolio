@@ -78,7 +78,7 @@
     .bg-surface-container-low,
     .bg-surface-container {
       background-color: #FBF8F2 !important;
-      border: 1px solid #D8D1C1 !important;
+      border: 1px solid #CFC6B2 !important;
       box-shadow: none !important;
       border-radius: 0 !important;
     }
@@ -88,7 +88,7 @@
     /* type */
     .font-headline, h1.font-headline, h2.font-headline, h3.font-headline {
       font-family: "Cormorant Garamond", Georgia, serif !important;
-      font-weight: 300 !important;
+      font-weight: 400 !important;
       letter-spacing: -0.012em !important;
       text-shadow: none !important;
       color: #1A1815 !important;
@@ -102,31 +102,31 @@
       letter-spacing: 0.2em !important;
     }
     .text-on-surface { color: #1A1815 !important; font-weight: 400 !important; }
-    .text-on-surface-variant { color: #45413A !important; font-weight: 300 !important; }
+    .text-on-surface-variant { color: #3A362D !important; font-weight: 400 !important; }
     p.leading-relaxed, p.text-on-surface-variant {
-      line-height: 1.78 !important; font-weight: 300 !important;
-      color: #45413A !important; font-size: 0.9375rem !important;
+      line-height: 1.78 !important; font-weight: 400 !important;
+      color: #3A362D !important; font-size: 1rem !important;
     }
     .text-primary { color: #8A3A2C !important; font-weight: 500 !important; }
     .bg-primary { background-color: #8A3A2C !important; color: #FBF8F2 !important; }
     .border-primary { border-color: #1A1815 !important; }
-    .text-outline { color: #7C7568 !important; }
+    .text-outline { color: #5F5849 !important; }
 
     /* labels read as catalogue annotations, not sticky pills */
     span.font-label.text-primary, span.font-label {
-      background: none !important; color: #7C7568 !important;
+      background: none !important; color: #5F5849 !important;
       border: 0 !important; border-radius: 0 !important;
       padding: 0 !important; box-shadow: none !important; transform: none !important;
       display: inline-block;
     }
 
     /* lists, code */
-    ul.space-y-2 li, ul.space-y-3 li { font-weight: 300 !important; color: #45413A !important; }
+    ul.space-y-2 li, ul.space-y-3 li { font-weight: 400 !important; color: #3A362D !important; }
     ul li strong { color: #1A1815 !important; font-weight: 500 !important; }
     code {
       color: #1A1815 !important;
       background: #EDE7DA !important;
-      border: 1px solid #D8D1C1 !important;
+      border: 1px solid #CFC6B2 !important;
       padding: 0.12em 0.4em !important;
       border-radius: 2px !important;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
@@ -139,8 +139,12 @@
       transform: none !important; box-shadow: none !important;
       border-color: #1A1815 !important;
     }
-    section.border-y { border-top: 1px solid #D8D1C1 !important; border-bottom: 1px solid #D8D1C1 !important; }
+    section.border-y { border-top: 1px solid #CFC6B2 !important; border-bottom: 1px solid #CFC6B2 !important; }
     a.hover\:text-primary:hover { color: #8A3A2C !important; }
+    /* Legibility pass: the case body was set in Inter 300 with 8–10px
+       labels, which reads as grey on cream however dark the ink is. */
+    .text-\[10px\], .text-\[11px\] { font-size: 0.6875rem !important; }
+    .text-on-surface-variant strong, li strong { font-weight: 500 !important; }
   </style>
   <script type="application/ld+json">
 {
