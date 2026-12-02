@@ -43,75 +43,100 @@
 
     .study {
       display: grid;
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-      border: 1px solid #D8D1C1;
-      background: #FBF8F2;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      padding: 0;
+      border: 1px solid var(--rule);
+      background: var(--paper-raised);
       margin-bottom: 1.25rem;
       transition: border-color 0.45s var(--ease);
     }
-    .study:hover { border-color: #1A1815; }
+    .study:hover { border-color: var(--ink); }
 
-    .study__side,
-    .study__body { padding: 2.1rem 2.25rem; display: flex; flex-direction: column; justify-content: center; }
-    .study__side { background: #F5F1E8; border-right: 1px solid #D8D1C1; }
+    .study__body { padding: 2.2rem 2.4rem; display: flex; flex-direction: column; justify-content: center; }
 
     .study__body p {
-      color: #45413A; font-size: 0.9375rem; line-height: 1.78;
-      margin-bottom: 0.95rem; font-weight: 300;
+      color: var(--ink-soft); font-size: 1rem; line-height: 1.78;
+      margin-bottom: 0.95rem;
     }
     .study__body p:last-child { margin-bottom: 0; }
     .study__body code {
-      font-family: var(--font-mono); font-size: 0.82em; color: #1A1815;
-      background: #EDE7DA; border: 1px solid #D8D1C1;
-      padding: 0.1em 0.38em; border-radius: 2px; font-weight: 400;
+      font-family: var(--font-mono); font-size: 0.82em; color: var(--ink);
+      background: var(--paper-deep); border: 1px solid var(--rule);
+      padding: 0.1em 0.38em; font-weight: 400;
     }
 
     .study__num {
-      font-family: "Inter", system-ui, sans-serif;
-      font-size: 0.5625rem; font-weight: 500;
-      letter-spacing: 0.2em; text-transform: uppercase;
-      color: #7C7568; display: inline-flex; align-items: center;
-      gap: 0.6rem; margin-bottom: 1.15rem;
+      font-family: var(--sans);
+      font-size: 0.6875rem; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--muted); display: inline-flex; align-items: center;
+      gap: 0.6rem; margin-bottom: 1.1rem;
     }
-    .study__num::before { content: ""; width: 22px; height: 1px; background: #A9A192; }
-    .study__num::after { display: none; }
+    .study__num::before { content: ""; width: 22px; height: 1px; background: var(--rule-faint); }
 
     .study h2 {
       font-family: var(--serif); font-size: clamp(1.6rem, 2.7vw, 2.15rem);
-      font-weight: 300; letter-spacing: -0.015em; line-height: 1.15; margin-bottom: 1rem;
+      font-weight: 400; letter-spacing: -0.015em; line-height: 1.15; margin-bottom: 1rem;
     }
 
+    /* the preview is a plate: a screenshot of the running build, not an embed */
     .study__media {
-      min-height: 280px; background: #EDE7DA; overflow: hidden;
-      border-right: 1px solid #D8D1C1;
+      position: relative;
+      margin: 0;
+      min-height: 320px;
+      background: var(--paper-deep);
+      border-right: 1px solid var(--rule);
+      overflow: hidden;
     }
-    .study__media video, .study__media img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-      filter: saturate(0.88);
-      transition: transform 0.9s var(--ease), filter 0.6s var(--ease);
+    .study__media img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: left top;
+      display: block;
+      filter: saturate(0.94);
+      transition: transform 1.1s var(--ease), filter 0.6s var(--ease);
     }
-    .study:hover .study__media video, .study:hover .study__media img { transform: scale(1.015); filter: none; }
+    .study:hover .study__media img { transform: scale(1.018); filter: none; }
 
-    .study--media { grid-template-columns: 1fr 1fr; }
     .study--media .study__side { display: none; }
     .study--media.flip { direction: rtl; }
     .study--media.flip > * { direction: ltr; }
-    .study--media.flip .study__media { border-right: 0; border-left: 1px solid #D8D1C1; }
+    .study--media.flip .study__media { border-right: 0; border-left: 1px solid var(--rule); }
 
-    .study__links { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; align-items: center; margin-top: 1.4rem; }
+    /* Azeru has no deployable URL, so its plate draws the pipeline */
+    .study__media--plate {
+      display: grid; align-content: center; justify-items: center;
+      gap: 0.75rem; padding: 2rem 1.5rem; background: var(--ink); border-right: 0;
+    }
+    .study__media--plate .pipe { justify-content: center; font-size: 0.75rem; }
+    .study__media--plate .pipe-note { font-size: 0.6875rem; }
+    .study--media.flip .study__media--plate { border-left: 0; }
+
+    .study__links { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; align-items: center; margin-top: 1.5rem; }
     .study__links .ext {
-      font-family: "Inter", system-ui, sans-serif; font-size: 0.625rem; font-weight: 500;
-      letter-spacing: 0.14em; text-transform: uppercase; color: #1A1815;
-      border-bottom: 1px solid #D8D1C1; padding-bottom: 0.18rem;
+      font-family: var(--sans); font-size: 0.6875rem; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink);
+      border-bottom: 1px solid var(--rule); padding-bottom: 0.18rem;
       transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
     }
-    .study__links .ext:hover { color: #8A3A2C; border-color: #8A3A2C; background: none; box-shadow: none; transform: none; }
+    .study__links .ext:hover { color: var(--accent); border-color: var(--accent); background: none; box-shadow: none; transform: none; }
 
     @media (max-width: 860px) {
       .study, .study--media, .study--media.flip { grid-template-columns: 1fr; direction: ltr; }
-      .study__side { border-right: 0; border-bottom: 1px solid #D8D1C1; }
-      .study__media { border-right: 0; border-bottom: 1px solid #D8D1C1; aspect-ratio: 16 / 10; }
-      .study--media.flip .study__media { border-left: 0; }
+      .study__media,
+      .study--media.flip .study__media {
+        border-left: 0; border-right: 0; border-bottom: 1px solid var(--rule);
+        min-height: 0; aspect-ratio: 16 / 10;
+      }
+      .study__media img { position: static; height: 100%; }
+      .study__media--plate { aspect-ratio: 16 / 9; }
+      .study__body { padding: 1.9rem 1.6rem 2.1rem; }
+    }
+
+    @media (max-width: 480px) {
+      .study__body { padding: 1.6rem 1.25rem 1.9rem; }
+      .study__body p { font-size: 0.9375rem; }
+      .study__links { gap: 0.55rem 1rem; }
     }
   </style>
   <script type="application/ld+json">
@@ -233,11 +258,11 @@
     <header class="page-hero">
       <div class="shell">
         <span class="eyebrow reveal">Portfolio index</span>
-        <h1 class="display reveal reveal-d1">Shipped systems with live previews</h1>
+        <h1 class="display reveal reveal-d1">Shipped systems, shown as they run</h1>
         <p class="lead reveal reveal-d2">
           Nine shipped systems — a live voice platform for AI agents, fraud detection, document RAG, AI CAD generation, real estate and attendance SaaS,
-          product verification, a Sui social dApp and enterprise energy web. Each card opens the real
-          site in place — nothing loads until you ask — and links the live build and source where
+          product verification, a Sui social dApp and enterprise energy web. Each card opens with a
+          screenshot captured from the running build, then links the live site and source wherever
           they are public.
         </p>
       </div>
@@ -249,21 +274,9 @@
 
         <!-- Koe -->
         <article id="proj-koe" class="card study study--media reveal">
-          <div class="study__media">
-            <div class="live-preview">
-              <div class="live-preview__bar">
-                <span class="live-preview__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="live-preview__url">koe.kennedyazeru.space</span>
-                <span class="live-preview__live"><span class="live-preview__pulse" aria-hidden="true"></span>Live</span>
-                <a class="live-preview__open" href="https://koe.kennedyazeru.space" target="_blank" rel="noopener">Open ↗</a>
-              </div>
-              <div class="live-preview__stage" data-src="https://koe.kennedyazeru.space">
-                <div class="live-preview__scaler">
-                </div>
-                <button class="live-preview__engage" type="button">Load live preview</button>
-              </div>
-            </div>
-          </div>
+          <figure class="study__media">
+            <img src="assets/img/previews/koe.jpg" alt="Koe homepage: “Give your agent a voice” beside an illustrated singer at a microphone" loading="lazy" decoding="async" width="1200" height="750" />
+          </figure>
           <div class="study__body">
             <div class="study__num">01 · AI · Voice infrastructure</div>
             <h2>Koe</h2>
@@ -286,21 +299,9 @@
 
         <!-- Asguard -->
         <article class="card study study--media reveal">
-          <div class="study__media">
-            <div class="live-preview">
-              <div class="live-preview__bar">
-                <span class="live-preview__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="live-preview__url">asguard.netlify.app</span>
-                <span class="live-preview__live"><span class="live-preview__pulse" aria-hidden="true"></span>Live</span>
-                <a class="live-preview__open" href="https://asguard.netlify.app" target="_blank" rel="noopener">Open ↗</a>
-              </div>
-              <div class="live-preview__stage" data-src="https://asguard.netlify.app">
-                <div class="live-preview__scaler">
-                </div>
-                <button class="live-preview__engage" type="button">Load live preview</button>
-              </div>
-            </div>
-          </div>
+          <figure class="study__media">
+            <img src="assets/img/previews/asguard.jpg" alt="Asguard homepage: fraud detection copy beside a POST /analyze response with a risk score" loading="lazy" decoding="async" width="1200" height="750" />
+          </figure>
           <div class="study__body">
             <div class="study__num">02 · AI · Fintech risk</div>
             <h2>Asguard</h2>
@@ -322,9 +323,11 @@
 
         <!-- Azeru -->
         <article class="card study study--media flip reveal">
-          <div class="study__media">
-            <video preload="metadata" playsinline src="screen_1774120316927.mp4" autoplay loop muted></video>
-          </div>
+          <figure class="study__media study__media--plate">
+            <div class="pipe"><b>Ingest</b><i>→</i><b>Chunk</b><i>→</i><b>Embed</b></div>
+            <div class="pipe"><b>Retrieve</b><i>→</i><b>Answer</b><i>·</i><b>cite</b></div>
+            <p class="pipe-note">Go · Next.js · Groq</p>
+          </figure>
           <div class="study__body">
             <div class="study__num">03 · RAG · Document intelligence</div>
             <h2>Azeru</h2>
@@ -346,21 +349,9 @@
 
         <!-- Cgen -->
         <article id="proj-cgen" class="card study study--media reveal">
-          <div class="study__media">
-            <div class="live-preview">
-              <div class="live-preview__bar">
-                <span class="live-preview__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="live-preview__url">cgen.pxxl.click</span>
-                <span class="live-preview__live"><span class="live-preview__pulse" aria-hidden="true"></span>Live</span>
-                <a class="live-preview__open" href="https://cgen.pxxl.click" target="_blank" rel="noopener">Open ↗</a>
-              </div>
-              <div class="live-preview__stage" data-src="https://cgen.pxxl.click">
-                <div class="live-preview__scaler">
-                </div>
-                <button class="live-preview__engage" type="button">Load live preview</button>
-              </div>
-            </div>
-          </div>
+          <figure class="study__media">
+            <img src="assets/img/previews/cgen.jpg" alt="Cgen homepage: “Say the part. Hold the solid.” beside a dimensioned part drawing" loading="lazy" decoding="async" width="1200" height="750" />
+          </figure>
           <div class="study__body">
             <div class="study__num">04 · AI · CAD generation</div>
             <h2>Cgen</h2>
@@ -383,21 +374,9 @@
 
         <!-- Hauser -->
         <article class="card study study--media reveal">
-          <div class="study__media">
-            <div class="live-preview">
-              <div class="live-preview__bar">
-                <span class="live-preview__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="live-preview__url">hauserhomes.xyz</span>
-                <span class="live-preview__live"><span class="live-preview__pulse" aria-hidden="true"></span>Live</span>
-                <a class="live-preview__open" href="https://hauserhomes.xyz" target="_blank" rel="noopener">Open ↗</a>
-              </div>
-              <div class="live-preview__stage" data-src="https://hauserhomes.xyz">
-                <div class="live-preview__scaler">
-                </div>
-                <button class="live-preview__engage" type="button">Load live preview</button>
-              </div>
-            </div>
-          </div>
+          <figure class="study__media">
+            <img src="assets/img/previews/hauser.jpg" alt="Hauser homepage: “Transform Your Property Business” with a photograph of a villa" loading="lazy" decoding="async" width="1200" height="750" />
+          </figure>
           <div class="study__body">
             <div class="study__num">05 · SaaS · Real estate</div>
             <h2>Hauser</h2>
@@ -417,21 +396,9 @@
         </article>
 
         <article id="proj-present" class="card study study--media flip reveal">
-          <div class="study__media">
-            <div class="live-preview">
-              <div class="live-preview__bar">
-                <span class="live-preview__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="live-preview__url">usepresent.netlify.app</span>
-                <span class="live-preview__live"><span class="live-preview__pulse" aria-hidden="true"></span>Live</span>
-                <a class="live-preview__open" href="https://usepresent.netlify.app/" target="_blank" rel="noopener">Open ↗</a>
-              </div>
-              <div class="live-preview__stage" data-src="https://usepresent.netlify.app/">
-                <div class="live-preview__scaler">
-                </div>
-                <button class="live-preview__engage" type="button">Load live preview</button>
-              </div>
-            </div>
-          </div>
+          <figure class="study__media">
+            <img src="assets/img/previews/present.jpg" alt="Present homepage: “Attendance that holds up under scrutiny.” with a live session card" loading="lazy" decoding="async" width="1200" height="750" />
+          </figure>
           <div class="study__body">
             <div class="study__num">06 · SaaS · Attendance</div>
             <h2>Present</h2>
@@ -451,19 +418,9 @@
         </article>
 
         <article id="proj-vouch" class="card study study--media reveal">
-          <div class="study__media">
-            <div class="live-preview">
-              <div class="live-preview__bar">
-                <span class="live-preview__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="live-preview__url">vouch-j7dz.onrender.com</span>
-                <a class="live-preview__open" href="https://vouch-j7dz.onrender.com/" target="_blank" rel="noopener">Open ↗</a>
-              </div>
-              <div class="live-preview__static">
-                <p class="live-preview__static-note">This host blocks embedding, and the free tier sleeps when idle — open the live app (give it ~30s to wake):</p>
-                <a href="https://vouch-j7dz.onrender.com/" target="_blank" rel="noopener" class="btn btn--primary pressable">Open live app ↗</a>
-              </div>
-            </div>
-          </div>
+          <figure class="study__media">
+            <img src="assets/img/previews/vouch.jpg" alt="Vouch app: “Check the pack before you trust it” with photo capture steps" loading="lazy" decoding="async" width="1200" height="750" />
+          </figure>
           <div class="study__body">
             <div class="study__num">07 · Verification · Consumer</div>
             <h2>Vouch</h2>
@@ -482,21 +439,9 @@
         </article>
 
         <article id="proj-dspace" class="card study study--media flip reveal">
-          <div class="study__media">
-            <div class="live-preview">
-              <div class="live-preview__bar">
-                <span class="live-preview__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="live-preview__url">dspace1.netlify.app</span>
-                <span class="live-preview__live"><span class="live-preview__pulse" aria-hidden="true"></span>Live</span>
-                <a class="live-preview__open" href="https://dspace1.netlify.app/" target="_blank" rel="noopener">Open ↗</a>
-              </div>
-              <div class="live-preview__stage" data-src="https://dspace1.netlify.app/">
-                <div class="live-preview__scaler">
-                </div>
-                <button class="live-preview__engage" type="button">Load live preview</button>
-              </div>
-            </div>
-          </div>
+          <figure class="study__media">
+            <img src="assets/img/previews/dspace.jpg" alt="DSpace homepage: “Collaborative Pods. Decentralized Trust.”" loading="lazy" decoding="async" width="1200" height="750" />
+          </figure>
           <div class="study__body">
             <div class="study__num">08 · Web3 · Social</div>
             <h2>DSpace</h2>
@@ -516,19 +461,9 @@
         </article>
 
         <article id="proj-energy" class="card study study--media reveal">
-          <div class="study__media">
-            <div class="live-preview">
-              <div class="live-preview__bar">
-                <span class="live-preview__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="live-preview__url">absoluteenergyfield.com</span>
-                <a class="live-preview__open" href="https://www.absoluteenergyfield.com/" target="_blank" rel="noopener">Open ↗</a>
-              </div>
-              <div class="live-preview__static">
-                <p class="live-preview__static-note">This corporate host blocks embedding — open the live site:</p>
-                <a href="https://www.absoluteenergyfield.com/" target="_blank" rel="noopener" class="btn btn--primary pressable">Open live site ↗</a>
-              </div>
-            </div>
-          </div>
+          <figure class="study__media">
+            <img src="assets/img/previews/energy.jpg" alt="Absolute Energy Field homepage: a refinery skyline lit at dusk" loading="lazy" decoding="async" width="1200" height="750" />
+          </figure>
           <div class="study__body">
             <div class="study__num">09 · Enterprise · Energy</div>
             <h2>Absolute Energy</h2>
